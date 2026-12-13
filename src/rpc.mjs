@@ -73,7 +73,7 @@ export function installRssRpc(ctx, controller, _options = {}) {
     ctx.connection.fetch.register({
       path: `/api/${API_METHOD_PREFIX}${endpoint}`,
       methods: ['POST'],
-      requestBodyMode: 'buffered',
+      requestBody: 'buffered',
       fetch: async (request) => {
         let envelope;
         try {
@@ -93,3 +93,4 @@ export function installRssRpc(ctx, controller, _options = {}) {
     for (const dispose of routes) dispose();
   };
 }
+
